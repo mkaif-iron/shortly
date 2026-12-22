@@ -1,11 +1,11 @@
+name : deploy to dockerhub 
 on:
   push:
     branch: main
-name : deploy to dockerhub 
 jobs :
     docker :
      runs-on: ubuntu-latest
-    steps:
+     steps:
       - uses: actions/checkout@v6           # download your code
       - uses: docker/login-action@v4        # log in to Docker Hub
         with:
