@@ -25,6 +25,9 @@ export function createApp(pool, { newCode = generateCode } = {}) {
   const app = express();
   app.use(express.json({ limit: '10kb' }));
 
+  // Kept free of database calls, so a database outage doesn't get the app restarted.
+  app.get('/health', (req, res) => res.json({ status: 'ok' }));
+
   app.post('/shorten', async (req, res) => {
     const url = parseUrl(req.body?.url);
     if (!url) {

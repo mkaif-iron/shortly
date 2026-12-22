@@ -1,6 +1,8 @@
 services:
   api:
-    build: .
+    # build: .why its commented becuase it will build and run now we are pulling the iikamges from the dockerhub and running it 
+    image: kaifiron/shortly:api
+    platform: linux/amd64
     ports:
       - '3000:3000'
     environment:
@@ -10,7 +12,9 @@ services:
         condition: service_healthy
 
   analytics:
-    build: ./analytics 
+    # build: ./analytics 
+    image: kaifiron/shortly:analytics
+    platform: linux/amd64
     ports: 
         - '8000:8000'
     environment:

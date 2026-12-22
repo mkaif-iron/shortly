@@ -79,6 +79,12 @@ test('rejects bad input with 400', async () => {
   }
 });
 
+test('reports health', async () => {
+  const res = await fetch(`${base}/health`);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { status: 'ok' });
+});
+
 test('returns 404 for unknown codes', async () => {
   assert.equal((await visit('nope1')).status, 404);
   assert.equal((await fetch(`${base}/stats/nope1`)).status, 404);

@@ -3,7 +3,7 @@ on:
   push:
     branch: main
 jobs :
-    docker :
+    app :
      runs-on: ubuntu-latest
      steps:
       - uses: actions/checkout@v6           # download your code
@@ -12,11 +12,17 @@ jobs :
           username: kaifiron
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - uses: docker/setup-buildx-action@v4 # set up the builder
+      - uses: docker/setup-qemu-action@v4
+
+          
       - uses: docker/build-push-action@v7  
         with:
           context: .
           push: true
-          tags: kaifiron/shortly:api
+          platforms: linux/amd64,linux/arm64
+          tags: |
+            kaifiron/shortly:api
+            kaifiron/shortly:api-${{ github.sha }}
     analytics :
       runs-on: ubuntu-latest
       steps:
@@ -26,8 +32,14 @@ jobs :
           username: kaifiron
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - uses: docker/setup-buildx-action@v4 # set up the builder
+      - uses: docker/setup-qemu-action@v4
+      
+         
       - uses: docker/build-push-action@v7  
         with:
           context: ./analytics
           push: true
-          tags: kaifiron/shortly:analytics
+          platforms: linux/amd64,linux/arm64
+          tags: |
+              kaifiron/shortly:analytics
+              kaifiron/shortly:analytics-${{ github.sha }}
