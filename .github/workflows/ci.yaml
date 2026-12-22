@@ -30,4 +30,4 @@ jobs :
         with:
           context: ./analytics
           push: true
-          tags: kaifiron/shortly:latest
+          tags: kaifiron/shortly-analytics:latest
